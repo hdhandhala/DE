@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>DE</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0d0d0d;--panel2:#161616;--g:#44d62c;--gd:#2a8a1b;--ink:#fff;--soft:#9a9a9a;--line:#262626}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#0f2a0a 0%,#000 55%) fixed,#000;color:var(--ink);font:17px/1.5 "Titillium Web",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+.gu{font-family:"Noto Sans Gujarati","Titillium Web",sans-serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible,.card:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.wrap{width:100%;max-width:640px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:26px 0 0}
+.count{display:flex;align-items:baseline;gap:10px}
+.count b{font-size:clamp(44px,11vw,64px);font-weight:900;line-height:1;color:var(--g);text-shadow:0 0 18px rgba(68,214,44,.55)}
+.count span{font-size:18px;color:var(--soft);font-weight:600}
+</style>
+<header class="wrap"><div class="count"><b id="n">0</b><span>Wörter gelernt</span></div></header>
+
+<style>
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:22px 0 18px}
+.card{perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.inner{display:grid;transition:transform .5s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.card.out .inner{animation:out .22s ease-in forwards}
+.card.in .inner{animation:in .28s ease-out}
+@keyframes out{to{opacity:0;transform:translateX(-40px)}}
+@keyframes in{from{opacity:0;transform:translateX(40px)}}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-height:min(62vh,440px);display:flex;flex-direction:column;padding:28px 24px;background:linear-gradient(160deg,var(--panel2),var(--panel) 60%);border:1px solid var(--gd);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));box-shadow:inset 0 0 0 1px rgba(68,214,44,.15),inset 0 0 40px rgba(68,214,44,.06)}
+.back{transform:rotateY(180deg)}
+.edge{height:3px;width:64px;background:var(--g);box-shadow:0 0 12px var(--g)}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.big{font-size:clamp(38px,10vw,60px);font-weight:700;line-height:1.05;overflow-wrap:anywhere}
+.art{font-weight:400;color:var(--g)}
+.spk{flex:none;width:48px;height:48px;border:1px solid var(--gd);background:#000;color:var(--g);display:grid;place-items:center;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.spk svg{width:22px;height:22px}
+.spk.play{background:var(--g);color:#000}
+.bw{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.bw .de{font-size:clamp(28px,7vw,38px);font-weight:700;line-height:1.1}
+.pr{color:var(--g);font-size:16px;letter-spacing:.03em;margin-top:6px}
+.mean{margin:16px 0 18px}
+.mean .en{font-size:24px;font-weight:600;line-height:1.2}
+.mean .gu{font-size:20px;color:var(--soft);margin-top:2px}
+.ex{display:flex;gap:12px;align-items:flex-start;margin-top:auto;padding:14px;background:#000;border-left:3px solid var(--g)}
+.ex p{margin:0}.ex .tr{font-size:15px;color:var(--soft)}
+.ex b{color:var(--g);font-weight:700}
+.next{margin-top:18px;min-height:58px;width:100%;border:0;background:var(--g);color:#000;font-weight:900;font-size:20px;letter-spacing:.04em;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));box-shadow:0 0 24px rgba(68,214,44,.45)}
+.next:active{background:#5ff045}
+</style>
+<main class="wrap">
+  <div class="card" id="card" tabindex="0" role="button" aria-label="Karte umdrehen">
+    <div class="inner"><div class="face front" id="front"></div><div class="face back" id="back"></div></div>
+  </div>
+  <button class="next" id="next">NEXT ›</button>
+</main>
+
+<script>
+{
+const DATA=[
+[1,"der","Apfel","dair AHP-fel","apple","સફરજન","Ich esse jeden Morgen einen <b>Apfel</b>.","I eat an apple every morning."],
+[1,"das","Wasser","dahs VAH-ser","water","પાણી","Kann ich bitte ein Glas <b>Wasser</b> haben?","Can I have a glass of water, please?"],
+[1,"das","Haus","dahs HOWS","house","ઘર","Unser <b>Haus</b> hat einen Garten.","Our house has a garden."],
+[1,"die","Freundschaft","dee FROYNT-shahft","friendship","મિત્રતા","Unsere <b>Freundschaft</b> ist mir sehr wichtig.","Our friendship is very important to me."],
+[1,"der","Schlüssel","dair SHLÜ-sel","key","ચાવી","Ich finde meinen <b>Schlüssel</b> nicht.","I can't find my key."],
+[1,"das","Fenster","dahs FEN-ster","window","બારી","Mach bitte das <b>Fenster</b> auf.","Please open the window."],
+[1,"die","Zeit","dee TSYTE","time","સમય","Ich habe heute keine <b>Zeit</b>.","I don't have time today."],
+[1,"der","Himmel","dair HIM-el","sky","આકાશ","Der <b>Himmel</b> ist heute blau.","The sky is blue today."],
+[1,"die","Stadt","dee SHTAHT","city","શહેર","Berlin ist eine große <b>Stadt</b>.","Berlin is a big city."],
+[1,"das","Buch","dahs BOOKH","book","પુસ્તક","Ich lese gerade ein spannendes <b>Buch</b>.","I'm reading an exciting book."],
+[1,"","laufen","LOW-fen","to run","દોડવું","Ich <b>laufe</b> jeden Morgen im Park.","I run in the park every morning."],
+[1,"","schlafen","SHLAH-fen","to sleep","સૂવું","Das Baby <b>schläft</b> schon.","The baby is already asleep."],
+[1,"","kaufen","KOW-fen","to buy","ખરીદવું","Ich <b>kaufe</b> Brot beim Bäcker.","I buy bread at the bakery."],
+[1,"","vergessen","fair-GES-en","to forget","ભૂલી જવું","Ich habe meinen Termin <b>vergessen</b>.","I forgot my appointment."],
+[1,"","schnell","SHNEL","fast","ઝડપી","Der Zug ist sehr <b>schnell</b>.","The train is very fast."],
+[1,"","müde","MÜ-deh","tired","થાકેલું","Nach der Arbeit bin ich immer <b>müde</b>.","After work I'm always tired."],
+[1,"","glücklich","GLÜK-likh","happy","ખુશ","Die Kinder sind heute sehr <b>glücklich</b>.","The children are very happy today."],
+[1,"","teuer","TOY-er","expensive","મોંઘું","Das Handy ist zu <b>teuer</b>.","The phone is too expensive."],
+[1,"","heute","HOY-teh","today","આજે","<b>Heute</b> ist Montag.","Today is Monday."],
+[1,"","immer","IM-er","always","હંમેશા","Er kommt <b>immer</b> zu spät.","He always comes late."],
+[2,"die","Erfahrung","dee air-FAH-roong","experience","અનુભવ","Sie hat viel <b>Erfahrung</b> in der Pflege.","She has a lot of experience in nursing."],
+[2,"die","Bewerbung","dee beh-VAIR-boong","job application","નોકરીની અરજી","Ich schicke meine <b>Bewerbung</b> heute ab.","I'm sending my application today."],
+[2,"der","Vertrag","dair fair-TRAHK","contract","કરાર","Bitte lesen Sie den <b>Vertrag</b> genau.","Please read the contract carefully."],
+[2,"die","Entscheidung","dee ent-SHY-doong","decision","નિર્ણય","Das war eine schwierige <b>Entscheidung</b>.","That was a difficult decision."],
+[2,"der","Termin","dair tair-MEEN","appointment","એપોઇન્ટમેન્ટ","Der <b>Termin</b> ist um zehn Uhr.","The appointment is at ten o'clock."],
+[2,"die","Rechnung","dee REKH-noong","bill / invoice","બિલ","Kann ich bitte die <b>Rechnung</b> haben?","Can I have the bill, please?"],
+[2,"die","Gesundheit","dee geh-ZOONT-hyte","health","આરોગ્ય","Sport ist gut für die <b>Gesundheit</b>.","Sport is good for your health."],
+[2,"die","Umwelt","dee OOM-velt","environment","પર્યાવરણ","Wir müssen die <b>Umwelt</b> schützen.","We must protect the environment."],
+[2,"der","Vorteil","dair FOR-tile","advantage","ફાયદો","Ein großer <b>Vorteil</b> ist die gute Lage.","A big advantage is the good location."],
+[2,"der","Nachteil","dair NAHKH-tile","disadvantage","ગેરફાયદો","Der <b>Nachteil</b> ist der lange Weg zur Arbeit.","The disadvantage is the long way to work."],
+[2,"","sich bewerben","zikh beh-VAIR-ben","to apply","અરજી કરવી","Ich <b>bewerbe mich</b> bei einer Firma in Berlin.","I'm applying to a company in Berlin."],
+[2,"","vergleichen","fair-GLY-khen","to compare","સરખામણી કરવી","Wir <b>vergleichen</b> die Preise online.","We compare the prices online."],
+[2,"","verbessern","fair-BES-ern","to improve","સુધારવું","Ich möchte mein Deutsch <b>verbessern</b>.","I want to improve my German."],
+[2,"","erledigen","air-LAY-dee-gen","to get something done","પૂરું કરવું","Ich muss heute noch viel <b>erledigen</b>.","I still have a lot to get done today."],
+[2,"","sich erinnern an","zikh air-IN-ern ahn","to remember","યાદ કરવું","Ich <b>erinnere mich</b> gern <b>an</b> meine Kindheit.","I like remembering my childhood."],
+[2,"","zuverlässig","TSOO-fair-les-ikh","reliable","વિશ્વસનીય","Mein Kollege ist sehr <b>zuverlässig</b>.","My colleague is very reliable."],
+[2,"","pünktlich","PÜNKT-likh","punctual","સમયસર","Der Bus kommt heute <b>pünktlich</b>.","The bus is on time today."],
+[2,"","selbstständig","ZELPST-shten-dikh","independent","સ્વતંત્ર","Sie arbeitet sehr <b>selbstständig</b>.","She works very independently."],
+[2,"","trotzdem","TROTS-dem","nevertheless","છતાં પણ","Es regnet, <b>trotzdem</b> gehen wir spazieren.","It's raining, but we're going for a walk anyway."],
+[2,"","allerdings","AH-ler-dings","however","જોકે","Die Wohnung ist schön, <b>allerdings</b> ziemlich klein.","The flat is nice, but rather small."],
+[3,"die","Ausbildung","dee OWS-bil-doong","vocational training","વ્યાવસાયિક તાલીમ","Ich mache eine <b>Ausbildung</b> als Elektriker.","I'm doing vocational training as an electrician."],
+[3,"die","Versicherung","dee fair-ZIKH-eh-roong","insurance","વીમો","Meine <b>Versicherung</b> bezahlt den Arzt.","My insurance pays for the doctor."],
+[3,"die","Steuer","dee SHTOY-er","tax","કર","Jeder Arbeitnehmer muss <b>Steuern</b> zahlen.","Every employee has to pay taxes."],
+[3,"der","Antrag","dair AHN-trahk","(official) application","અરજી","Ich habe den <b>Antrag</b> gestern abgegeben.","I handed in the application yesterday."],
+[3,"die","Behörde","dee beh-HÖR-deh","government office","સરકારી કચેરી","Die <b>Behörde</b> ist freitags nur bis zwölf Uhr offen.","The office is only open until 12 on Fridays."],
+[3,"die","Miete","dee MEE-teh","rent","ભાડું","Die <b>Miete</b> in Berlin ist sehr hoch.","Rent in Berlin is very high."],
+[3,"die","Kündigung","dee KÜN-dee-goong","notice of termination","નોટિસ (કરાર રદ કરવો)","Er hat die <b>Kündigung</b> per E-Mail geschickt.","He sent his notice by email."],
+[3,"die","Überstunden","dee Ü-ber-shtoon-den","overtime","વધારાના કલાક","Diese Woche habe ich viele <b>Überstunden</b> gemacht.","I worked a lot of overtime this week."],
+[3,"der","Feierabend","dair FY-er-ah-bent","end of the workday","કામ પછીનો સમય","Nach dem <b>Feierabend</b> gehe ich ins Fitnessstudio.","After work I go to the gym."],
+[3,"die","Verantwortung","dee fair-AHNT-vor-toong","responsibility","જવાબદારી","Ich trage die <b>Verantwortung</b> für das Projekt.","I'm responsible for the project."],
+[3,"","sich beschweren","zikh beh-SHVAY-ren","to complain","ફરિયાદ કરવી","Die Nachbarn <b>beschweren sich</b> über den Lärm.","The neighbours complain about the noise."],
+[3,"","vereinbaren","fair-INE-bah-ren","to arrange / agree on","નક્કી કરવું","Ich möchte einen Termin <b>vereinbaren</b>.","I'd like to make an appointment."],
+[3,"","ausfüllen","OWS-fü-len","to fill out","ભરવું (ફોર્મ)","Bitte <b>füllen</b> Sie das Formular <b>aus</b>.","Please fill out the form."],
+[3,"","sich kümmern um","zikh KÜ-mern oom","to take care of","કાળજી લેવી","Meine Mutter <b>kümmert sich um</b> die Kinder.","My mother takes care of the children."],
+[3,"","verschieben","fair-SHEE-ben","to postpone","મુલતવી રાખવું","Wir müssen das Meeting auf Montag <b>verschieben</b>.","We have to postpone the meeting to Monday."],
+[3,"","erfolgreich","air-FOLK-rykh","successful","સફળ","Das Projekt war sehr <b>erfolgreich</b>.","The project was very successful."],
+[3,"","ehrlich","AIR-likh","honest","પ્રામાણિક","Sei bitte <b>ehrlich</b> zu mir.","Please be honest with me."],
+[3,"","unterschiedlich","OON-ter-sheet-likh","different / various","અલગ-અલગ","Die Preise sind sehr <b>unterschiedlich</b>.","The prices vary a lot."],
+[3,"","deshalb","DES-halp","therefore","તેથી","Es regnet, <b>deshalb</b> bleibe ich zu Hause.","It's raining, so I'm staying at home."],
+[3,"","außerdem","OW-ser-dem","besides / moreover","વધુમાં","Die Wohnung ist günstig. <b>Außerdem</b> ist sie sehr hell.","The flat is cheap. Besides, it's very bright."]
+];
+const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const $=id=>document.getElementById(id);
+const strip=s=>s.replace(/<[^>]+>/g,'');
+const full=c=>(c[1]?c[1]+' ':'')+c[2];
+const art=c=>c[1]?`<span class="art">${c[1]} </span>`:'';
+
+$('n').textContent=DATA.length;
+
+// fully random order: shuffle the whole list, go through it, reshuffle (never the same card twice in a row)
+let bag=[],cur=null,flipped=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(){
+  if(!bag.length){bag=shuffle(DATA.slice());if(bag.length>1&&bag[bag.length-1]===cur)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];}
+  return bag.pop();
+}
+function render(c){
+  cur=c;flipped=false;$('card').classList.remove('flip');
+  $('front').innerHTML=`<div class="edge"></div><div class="mid"><div class="big">${art(c)}${c[2]}</div><button class="spk" data-say="${full(c)}" aria-label="Wort anhören">${icon}</button></div>`;
+  $('back').innerHTML=`<div class="edge"></div>
+    <div class="bw"><span class="de">${art(c)}${c[2]}</span><button class="spk" data-say="${full(c)}" aria-label="Wort anhören">${icon}</button></div>
+    <div class="pr">${c[3]}</div>
+    <div class="mean"><div class="en">${c[4]}</div><div class="gu">${c[5]}</div></div>
+    <div class="ex"><button class="spk" data-say="${strip(c[6])}" aria-label="Satz anhören">${icon}</button><div><p>${c[6]}</p><p class="tr">${c[7]}</p></div></div>`;
+}
+function next(){
+  stopVoice();
+  const card=$('card');
+  card.classList.add('out');
+  setTimeout(()=>{card.classList.remove('out');render(pick());card.classList.add('in');setTimeout(()=>card.classList.remove('in'),300);},matchMedia('(prefers-reduced-motion:reduce)').matches?0:220);
+}
+
+// voice
+const synth=window.speechSynthesis;let voice=null;
+function pickVoice(){if(!synth)return;const vs=synth.getVoices();voice=vs.find(v=>/^de(-|_)DE/i.test(v.lang))||vs.find(v=>/^de/i.test(v.lang))||null;}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice;}
+function stopVoice(){if(synth)synth.cancel();document.querySelectorAll('.spk.play').forEach(b=>b.classList.remove('play'));}
+function say(text,btn){
+  if(!synth)return;stopVoice();
+  try{const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';if(voice)u.voice=voice;u.rate=0.9;
+    if(btn)btn.classList.add('play');u.onend=u.onerror=()=>btn&&btn.classList.remove('play');synth.speak(u);}catch(_){}
+}
+
+// events
+$('card').addEventListener('click',e=>{
+  const s=e.target.closest('.spk');
+  if(s){e.stopPropagation();say(s.dataset.say,s);return;}
+  flipped=!flipped;$('card').classList.toggle('flip',flipped);
+});
+$('next').addEventListener('click',next);
+let sx=null,sy=null;
+$('card').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+$('card').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)next();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){next();}
+  else if((e.key===' '||e.key==='Enter')&&!e.target.closest('button')){e.preventDefault();flipped=!flipped;$('card').classList.toggle('flip',flipped);}
+});
+
+render(pick());
+}
+</script>
+</body>
+</html>
