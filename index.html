@@ -63,6 +63,10 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:22
 .ex{display:flex;gap:12px;align-items:flex-start;margin-top:auto;padding:14px;background:#000;border-left:3px solid var(--g)}
 .ex p{margin:0}.ex .tr{font-size:15px;color:var(--soft)}
 .ex b{color:var(--g);font-weight:700}
+.fl{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
+.ft{font-size:clamp(30px,8vw,46px);font-weight:700;line-height:1.1;overflow-wrap:anywhere}
+.fb{font-size:20px;line-height:1.45;margin:10px 0 18px}
+.fb b{color:var(--g)}
 .next{margin-top:18px;min-height:58px;width:100%;border:0;background:var(--g);color:#000;font-weight:900;font-size:20px;letter-spacing:.04em;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));box-shadow:0 0 24px rgba(68,214,44,.45)}
 .next:active{background:#5ff045}
 </style>
@@ -135,7 +139,36 @@ const DATA=[
 [3,"","ehrlich","AIR-likh","honest","પ્રામાણિક","Sei bitte <b>ehrlich</b> zu mir.","Please be honest with me."],
 [3,"","unterschiedlich","OON-ter-sheet-likh","different / various","અલગ-અલગ","Die Preise sind sehr <b>unterschiedlich</b>.","The prices vary a lot."],
 [3,"","deshalb","DES-halp","therefore","તેથી","Es regnet, <b>deshalb</b> bleibe ich zu Hause.","It's raining, so I'm staying at home."],
-[3,"","außerdem","OW-ser-dem","besides / moreover","વધુમાં","Die Wohnung ist günstig. <b>Außerdem</b> ist sie sehr hell.","The flat is cheap. Besides, it's very bright."]
+[3,"","außerdem","OW-ser-dem","besides / moreover","વધુમાં","Die Wohnung ist günstig. <b>Außerdem</b> ist sie sehr hell.","The flat is cheap. Besides, it's very bright."],
+[4,"die","Krankmeldung","dee KRAHNK-mel-doong","sick note","બીમારીની રજાનું પ્રમાણપત્ર","Ich muss meine <b>Krankmeldung</b> beim Chef abgeben.","I have to hand in my sick note to my boss."],
+[4,"die","Erkältung","dee air-KEL-toong","cold (illness)","શરદી","Ich habe seit gestern eine <b>Erkältung</b>.","I've had a cold since yesterday."],
+[4,"das","Rezept","dahs reh-TSEPT","prescription / recipe","દવાની ચિઠ્ઠી","Der Arzt hat mir ein <b>Rezept</b> gegeben.","The doctor gave me a prescription."],
+[4,"die","Apotheke","dee ah-po-TAY-keh","pharmacy","દવાની દુકાન","Die <b>Apotheke</b> ist gleich um die Ecke.","The pharmacy is just around the corner."],
+[4,"der","Nachbar","dair NAHKH-bar","neighbour","પાડોશી","Unser <b>Nachbar</b> hilft uns oft.","Our neighbour often helps us."],
+[4,"der","Umzug","dair OOM-tsook","move (to a new home)","ઘર બદલવું","Der <b>Umzug</b> ist nächsten Samstag.","The move is next Saturday."],
+[4,"die","Nebenkosten","dee NAY-ben-kos-ten","utility costs","વધારાના ખર્ચ (વીજળી, પાણી)","Die <b>Nebenkosten</b> sind dieses Jahr gestiegen.","The utility costs went up this year."],
+[4,"die","Verspätung","dee fair-SHPAY-toong","delay","વિલંબ","Der Zug hat zwanzig Minuten <b>Verspätung</b>.","The train is twenty minutes late."],
+[4,"die","Ausnahme","dee OWS-nah-meh","exception","અપવાદ","Heute machen wir eine <b>Ausnahme</b>.","Today we'll make an exception."],
+[4,"die","Möglichkeit","dee MÖG-likh-kyte","possibility","શક્યતા","Gibt es eine <b>Möglichkeit</b>, früher anzufangen?","Is there a possibility to start earlier?"],
+[4,"","sich anmelden","zikh AHN-mel-den","to register","નોંધણી કરવી","Ich muss <b>mich</b> beim Bürgeramt <b>anmelden</b>.","I have to register at the citizens' office."],
+[4,"","abholen","AHP-hoh-len","to pick up","લઈ આવવું","Ich <b>hole</b> dich um acht Uhr <b>ab</b>.","I'll pick you up at eight."],
+[4,"","empfehlen","emp-FAY-len","to recommend","ભલામણ કરવી","Kannst du mir ein gutes Restaurant <b>empfehlen</b>?","Can you recommend a good restaurant?"],
+[4,"","sich entschuldigen","zikh ent-SHOOL-dee-gen","to apologise","માફી માંગવી","Ich möchte <b>mich</b> für die Verspätung <b>entschuldigen</b>.","I'd like to apologise for the delay."],
+[4,"","teilnehmen an","TILE-nay-men ahn","to take part in","ભાગ લેવો","Ich <b>nehme</b> morgen an einem Kurs <b>teil</b>.","I'm taking part in a course tomorrow."],
+[4,"","gesund","geh-ZOONT","healthy","સ્વસ્થ","Obst und Gemüse sind <b>gesund</b>.","Fruit and vegetables are healthy."],
+[4,"","anstrengend","AHN-shtreng-ent","exhausting","થકવી નાખે તેવું","Die Arbeit heute war sehr <b>anstrengend</b>.","Work today was very exhausting."],
+[4,"","gemütlich","geh-MÜT-likh","cosy","આરામદાયક","Unsere Wohnung ist klein, aber <b>gemütlich</b>.","Our flat is small but cosy."],
+[4,"","sofort","zo-FORT","immediately","તરત જ","Bitte rufen Sie mich <b>sofort</b> an.","Please call me immediately."],
+[4,"","eigentlich","EYE-gent-likh","actually","ખરેખર તો","<b>Eigentlich</b> wollte ich heute früh schlafen.","Actually, I wanted to go to bed early today."]
+];
+// [day, front, explanation, example (key part in <b>), example english]
+const FACTS=[
+[1,"-ung · -heit · -keit · -schaft","Nouns with these endings are <b>always die</b>.","die Zeit<b>ung</b>, die Gesund<b>heit</b>, die Möglich<b>keit</b>, die Freund<b>schaft</b>","the newspaper, health, possibility, friendship"],
+[1,"Alle Nomen groß","Every German noun starts with a <b>capital letter</b>, anywhere in the sentence. So you can spot nouns at a glance.","Der <b>Apfel</b> liegt im <b>Haus</b>.","The apple is in the house."],
+[2,"weil → Verb am Ende","After <b>weil</b> the verb jumps to the <b>end</b>. <b>denn</b> also means because but keeps normal order.","Ich lerne Deutsch, weil ich in Deutschland <b>arbeite</b>.","I'm learning German because I work in Germany."],
+[3,"deshalb → Verb direkt danach","After <b>deshalb</b> the verb comes <b>right after it</b>, then the subject. Same with trotzdem, außerdem and dann.","Ich bin müde, deshalb <b>bleibe ich</b> zu Hause.","I'm tired, so I'm staying at home."],
+[3,"Feierabend","No English word for it: the moment work ends and free time begins. Germans say it when leaving work.","<b>Schönen Feierabend!</b>","Have a nice evening after work!"],
+[4,"Perfekt: sein oder haben?","Verbs of <b>movement or change</b> (gehen, fahren, umziehen, werden) use <b>sein</b>. Most other verbs use <b>haben</b>.","Ich <b>bin</b> nach Berlin gefahren und <b>habe</b> Brot gekauft.","I drove to Berlin and bought bread."]
 ];
 const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const $=id=>document.getElementById(id);
@@ -149,11 +182,18 @@ $('n').textContent=DATA.length;
 let bag=[],cur=null,flipped=false;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function pick(){
-  if(!bag.length){bag=shuffle(DATA.slice());if(bag.length>1&&bag[bag.length-1]===cur)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];}
+  if(!bag.length){bag=shuffle(DATA.concat(FACTS));if(bag.length>1&&bag[bag.length-1]===cur)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];}
   return bag.pop();
 }
 function render(c){
   cur=c;flipped=false;$('card').classList.remove('flip');
+  if(FACTS.includes(c)){
+    $('front').innerHTML=`<div class="edge"></div><div class="mid"><div class="fl">Grammatik</div><div class="ft">${c[1]}</div></div>`;
+    $('back').innerHTML=`<div class="edge"></div><div class="fl" style="margin-top:18px">Grammatik</div>
+      <div class="fb">${c[2]}</div>
+      <div class="ex"><button class="spk" data-say="${strip(c[3])}" aria-label="Beispiel anhören">${icon}</button><div><p>${c[3]}</p><p class="tr">${c[4]}</p></div></div>`;
+    return;
+  }
   $('front').innerHTML=`<div class="edge"></div><div class="mid"><div class="big">${art(c)}${c[2]}</div><button class="spk" data-say="${full(c)}" aria-label="Wort anhören">${icon}</button></div>`;
   $('back').innerHTML=`<div class="edge"></div>
     <div class="bw"><span class="de">${art(c)}${c[2]}</span><button class="spk" data-say="${full(c)}" aria-label="Wort anhören">${icon}</button></div>
